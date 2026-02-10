@@ -1,27 +1,12 @@
-import { Header } from '../components/Header'
-import { formatMoney } from '../utils/money';
 
-import './HomePage.css'
-import axios from 'axios'
-import { useEffect,useState } from 'react'
+import { formatMoney } from "../../utils/money";
 
-export function HomePage({cart}) {
-  const [products, setProducts] = useState([]);
-  
-
-  useEffect(()=>{
-    axios.get('/api/products').then((response)=>{
-    setProducts(response.data)
-  });
-  
-  },[])
-  
-    return(
+export function ProductsGrid({products}) {
+    
+      
+    return (
         <>
-    <Header cart={cart}/>    
-
-    <div className="home-page">
-      <div className="products-grid">
+              <div className="products-grid">
         {products.map((product)=>{
           return(
             
@@ -77,7 +62,6 @@ export function HomePage({cart}) {
         })}
 
       </div>
-    </div>
         </>
     )
 }
